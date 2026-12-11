@@ -14,3 +14,22 @@ The dataset contains transactions made by credit cards in September 2013 by Euro
 This dataset presents transactions that occurred in two days, where we have 492 frauds out of 284,807 transactions. The dataset is highly unbalanced, the positive class (frauds) account for 0.172% of all transactions.
 
 Due to the imbalance of the data, any model can simply predict "not fraud" every time to scores about 99.8% accuracy. This highlights the need for other approaches. 
+
+
+
+## Conclusion 
+
+A random forest achieved an average precision of 0.886 on held-out data, catching about 81% of fraud with 95% of its alerts genuine, with V4, V3, V12, V11, V10 and V14 among the most influential features.
+
+In practice, the model could score each transaction as it occurs and pause any whose fraud probability exceeds a threshold, while a separate system asks the cardholder to verify it. A legitimate transaction would proceed once confirmed, and a fraudulent one could be rejected and the card replaced. This would prevent the fraud the model detects and reduce the cost of resolving it, although the roughly one in five frauds it misses and the occasional false alarm would remain.
+
+The model has clear limitations. About one in five frauds was missed, and 11 of the 19 missed cases received a probability near zero, as they look legitimate on the available features. The results also rest on about 100 test-set frauds from a two-day window, so they need validating on new data. Future work could be employed to help refine the works. 
+
+## Future work 
+
+Burst analysis 
+Fraud may occur in bursts, with several purchases made in quick succession after a card is compromised. Features describing a card's recent history (such as the number of transactions in the last hour) could help detect these, and when one transaction in a burst is flagged, the rest could be reviewed too, at the risk of extra false alarms. While clusstering transaction may be useful to retrospectively class other transactions as fraud, this would not catch one-off frauds or the first transaction in a burst.
+
+Individual Clustering 
+Whether a transaction is fraudulent is ultimately defined by the individual cardholder, so it may be more effective to compare each transaction with that person's own history. For example, if a customer usually buys at midday and a purchase occurs at midnight, a z-score against their past behaviour would measure how abnormal it is, and could be added as a feature when training the model. This requires an existing history for each customer, which new customers would lack, and a customer identifier, which this dataset does not include.
+
