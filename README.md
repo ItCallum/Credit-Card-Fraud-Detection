@@ -10,11 +10,17 @@ This project aims to show how to deal with imlanced datasets to discover meaning
 
 ## The data 
 
-The dataset contains transactions made by credit cards in September 2013 by European cardholders.
-This dataset presents transactions that occurred in two days, where we have 492 frauds out of 284,807 transactions. The dataset is highly unbalanced, the positive class (frauds) account for 0.172% of all transactions.
+The dataset contains transactions made by credit cards in September 2013 by European cardholders. This dataset presents transactions that occurred in two days, where we have 492 frauds out of 284,807 transactions. The dataset is highly unbalanced, the positive class (frauds) account for 0.172% of all transactions.
 
 Due to the imbalance of the data, any model can simply predict "not fraud" every time to scores about 99.8% accuracy. This highlights the need for other approaches. 
 
+## Assumptions made about the data
+
+Before the analysis could be carried out, we had to make several assumptions about information the dataset does not specify:
+
+Definition of fraud: the database provider does not specify the type of fraud, so we define fraud generally as the use of a card without the cardholder's permission.
+Zero-amount transactions: a transaction of £0 is treated as valid. It may occur when a card is registered for a free trial that requires card details for future purchases. A zero-value authorisation can also be used by a merchant, or a fraudulent third party, to check that a card is active without taking any money.
+Zero values in the features: because the features are the output of a PCA transformation, a value of zero is a legitimate value and is not treated as a missing value (NaN).
 
 
 ## Conclusion 
@@ -33,3 +39,5 @@ Fraud may occur in bursts, with several purchases made in quick succession after
 Individual Clustering 
 Whether a transaction is fraudulent is ultimately defined by the individual cardholder, so it may be more effective to compare each transaction with that person's own history. For example, if a customer usually buys at midday and a purchase occurs at midnight, a z-score against their past behaviour would measure how abnormal it is, and could be added as a feature when training the model. This requires an existing history for each customer, which new customers would lack, and a customer identifier, which this dataset does not include.
 
+Classification verification 
+Eleven fraudulent transactions received a predicted probability of zero, and on the most important features they appear to lie within the range of legitimate transactions. This may reflect mislabelled cases, or genuine fraud that mimics normal behaviour, and checking the original records would help distinguish the two.
