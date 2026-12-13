@@ -18,9 +18,14 @@ Due to the imbalance of the data, any model can simply predict "not fraud" every
 
 Before the analysis could be carried out, we had to make several assumptions about information the dataset does not specify:
 
-Definition of fraud: the database provider does not specify the type of fraud, so we define fraud generally as the use of a card without the cardholder's permission.
-Zero-amount transactions: a transaction of £0 is treated as valid. It may occur when a card is registered for a free trial that requires card details for future purchases. A zero-value authorisation can also be used by a merchant, or a fraudulent third party, to check that a card is active without taking any money.
-Zero values in the features: because the features are the output of a PCA transformation, a value of zero is a legitimate value and is not treated as a missing value (NaN).
+- Definition of fraud: the database provider does not specify the type of fraud, so we define fraud generally as the use of a card without the cardholder's permission.
+- Zero-amount transactions: a transaction of £0 is treated as valid. It may occur when a card is registered for a free trial that requires card details for future purchases. A zero-value authorisation can also be used by a merchant, or a fraudulent third party, to check that a card is active without taking any money.
+- Zero values in the features: because the features are the output of a PCA transformation, a value of zero is a legitimate value and is not treated as a missing value (NaN).
+
+## Data cleaning 
+The dataset is about 99.83% non-fraud and 0.17% fraud, with no missing values and data in time order. As Time is recorded in seconds over two days, we converted it into a 24-hour cycle, and scaled Time and Amount so that large values do not dominate scale-sensitive models.
+
+The correlation matrix shows that V1 to V28 are uncorrelated with one another, as expected for PCA components. The time variables are correlated with each other, since they derive from the same variable, so we removed the redundant Time_day_hour. No feature is strongly linearly correlated with Class, although the importance analysis later shows that several are informative.
 
 
 ## Conclusion 
