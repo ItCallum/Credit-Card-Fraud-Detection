@@ -50,9 +50,9 @@ RandomForestClassifier(
     n_estimators=100, class_weight="balanced_subsample",
     min_samples_leaf=2, random_state=SEED,  max_features='sqrt', max_samples=None, min_samples_split=2,  max_depth=None)
 
- At a decision threshold of 0.5, the random forest achieved an accuracy of 0.9996, a precision of 0.952, a recall of 0.806, an F1 score of 0.873 and a PR-AUC of 0.886. It detects about 81% of fraud, and about 95% of the transactions it flags are genuinely fraudulent, so false alarms are rare. The PR-AUC is far above the random baseline of about 0.0017. Because precision is higher than recall, most of the model's remaining errors are missed frauds. Lowering the threshold would catch more of them, at the cost of some precision.
-a
-When lowering the threshold we find that even if we set the threshold to 0.1 it would catch 8 of the 19 missed frauds however the reamining 11 have a predictive probability of 0.0, meaning the random forest where unable to seperate these cases from none fraud cases. 
+ At a decision threshold of 0.5, the random forest scored an accuracy of 0.9996, a precision of 0.952, a recall of 0.806, an F1 score of 0.873 and a PR-AUC of 0.886. It detects about 81% of fraud, and about 95% of the transactions it flags are genuinely fraudulent, so false alarms are rare. To check that this wasn't down to luck we performed repeat Stratified cross-validation (10 repeats of 10 folds), which gave a mean average precision of 0.851 (SD 0.045). While this result suggest that our test set is higher than normal but its still within the SD.
+
+Because precision is higher than recall, most of the model's remaining errors are missed frauds. When lowering the threshold we find that even if we set the threshold to 0.1 it would catch 8 of the 19 missed frauds however the reamining 11 have a predictive probability of 0.0, meaning the random forest where unable to seperate these cases from none fraud cases. 
 
 To look at the importance of each features we looked at Impurity importance which is the total reduction in impurity from the splits that use it, weighted by the number of samples affected, and averaged across all the trees in the forest. However we mainly focused on Permutation importance is a model-agnostic technique that measures how much a model relies on each feature. 
 
