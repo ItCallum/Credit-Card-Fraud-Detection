@@ -62,7 +62,7 @@ Because precision is higher than recall, most of the model's remaining errors ar
 
 To look at the importance of each features we looked at Impurity importance which is the total reduction in impurity from the splits that use it, weighted by the number of samples affected, and averaged across all the trees in the forest. However we mainly focused on Permutation importance is a model-agnostic technique that measures how much a model relies on each feature. 
 
-![Feature importance](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Feature_importance.png)
+![Feature importance](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Feature_importances.png)
 
 With 30 features, the average impurity importance is 0.033. V10 and V14 each score 0.14, about four times the average, and V10, V14, V12, V17 and V4 together account for 58% of the total impurity reduction. By permutation importance on the test set, V4 is the most important feature, as shuffling it reduces AP by 0.06 (from 0.886), and V3, V12 and V11 each reduce it by about 0.03. V4 and V12 rank highly under both methods, whereas V10 and V14, which lead on impurity importance, score only 0.026 and 0.015 on permutation importance, suggesting that impurity importance overstates them. The permutation values are noisy, as the test set holds only about 100 frauds.
 
