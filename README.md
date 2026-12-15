@@ -42,7 +42,7 @@ Because the data is heavily imbalanced, logistic regression and the decision tre
 
 We used StratifiedKFold, a variant of K-fold cross-validation that preserves the original class distribution in every fold. This prevents any validation fold from containing too few fraud cases, or none at all, which would make its score unreliable. We used 5 folds on the training data only, with the same folds for every model, and scored each model on average precision.
 
-![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Features_corr.png)
+![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/model_comp.png)
 
 The random forest performed best, with a mean average precision (AP) of 0.838 (SD 0.019) and the smallest variation between folds. It was followed by K-nearest neighbours (KNN) at 0.808 (SD 0.036), logistic regression at 0.750 (SD 0.027), and the decision tree at 0.516 (SD 0.031).
 
