@@ -38,6 +38,8 @@ To find the best model, we created and compared four models:
 - RandomForest: the average of many decision trees, each trained on random subsets of rows and features.
 - KNeighbors: classifies a transaction by majority vote of the k most similar training transactions.
 
+Additionally, we plotted the results of a random model that classifies each transaction as fraud or not fraud with equal probability (50/50), to serve as a baseline for comparison.
+
 Because the data is heavily imbalanced, logistic regression and the decision tree used class_weight="balanced", and the random forest used class_weight="balanced_subsample", which recalculates the weights within each tree's bootstrap sample. Both settings increase the weight of the rare class (fraud) and decrease the weight of the common class during training, so that errors on fraud cases are penalized more heavily. KNN has no equivalent option, so it was run without one.
 
 We used StratifiedKFold, a variant of K-fold cross-validation that preserves the original class distribution in every fold. This prevents any validation fold from containing too few fraud cases, or none at all, which would make its score unreliable. We used 5 folds on the training data only, with the same folds for every model, and scored each model on average precision.
