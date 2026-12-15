@@ -1,33 +1,33 @@
 # Credit Card Fraud Detection
 Data from https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud/data
 
-Due to the nature of my PhD I am unable to share the data and projects that I have worked, please take this project as an example of my work with datasets that are unbalanced.
+Due to the nature of my PhD I am unable to share the data and the code that I have worked, please take this project as an example of my work with datasets that are unbalanced.
 
 ## Context
 
-It is important that credit card companies are able to recognize fraudulent credit card transactions so that customers are not charged for items that they did not purchase. 
-This project aims to show how to deal with imlanced datasets to discover meaningful differences.
+Accurate detection of fraudulent credit card transactions protects customers from being charged for purchases they did not make and reduces costs for card issuers. Fraud is rare relative to legitimate activity, which makes it difficult to identify. This project demonstrates how to handle highly imbalanced datasets so that meaningful differences between fraudulent and legitimate transactions can still be detected.
 
 ## The data 
 
-The dataset contains transactions made by credit cards in September 2013 by European cardholders. This dataset presents transactions that occurred in two days, where we have 492 frauds out of 284,807 transactions. The dataset is highly unbalanced, the positive class (frauds) account for 0.172% of all transactions.
+The dataset contains credit card transactions made by European cardholders over two days in September 2013. Of the 284,807 transactions, only 492 (0.172%) are fraudulent, making the data highly imbalanced.
 
-Due to the imbalance of the data, any model can simply predict "not fraud" every time to scores about 99.8% accuracy. This highlights the need for other approaches. 
+Because of this imbalance, a model that predicts "not fraud" for every transaction would still achieve about 99.8% accuracy while detecting no fraud at all. Accuracy is therefore a misleading metric here, and approaches designed for imbalanced data are needed.
 
 ## Assumptions made about the data
 
 Before the analysis could be carried out, we had to make several assumptions about information the dataset does not specify:
 
-- Definition of fraud: the database provider does not specify the type of fraud, so we define fraud generally as the use of a card without the cardholder's permission.
+- Definition of fraud: the database provider does not specify the type of fraud, so we assume  fraud generally as the use of a card without the cardholder's permission.
 - Zero-amount transactions: a transaction of £0 is treated as valid. It may occur when a card is registered for a free trial that requires card details for future purchases. A zero-value authorisation can also be used by a merchant, or a fraudulent third party, to check that a card is active without taking any money.
 - Zero values in the features: because the features are the output of a PCA transformation, a value of zero is a legitimate value and is not treated as a missing value (NaN).
+- Data preparation: The dataset is assumed to have undergone preprocessing prior to release to address any major data quality issues. Nonetheless, we will perform a series of validation checks, including assessing missing values, duplicate records, and data types, to confirm its integrity before modeling.
 
 ## Data cleaning 
-The dataset is about 99.83% non-fraud and 0.17% fraud, with no missing values and data in time order. As Time is recorded in seconds over two days, we converted it into a 24-hour cycle, and scaled Time and Amount so that large values do not dominate scale-sensitive models.
+The data is 99.83% non-fraud and 0.17% fraud. Checks found no missing values and confirmed the records are in time order. We converted Time from seconds over two days into a 24-hour cycle and scaled Time and Amount to prevent large values from dominating scale-sensitive models.
 
 ![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Features_corr.png)
 
-The correlation matrix shows that V1 to V28 are uncorrelated with one another, as expected for PCA components. The time variables are correlated with each other, since they derive from the same variable, so we removed the redundant Time_day_hour. No feature is strongly linearly correlated with Class, although the importance analysis later shows that several are informative.
+The correlation matrix shows that V1 to V28 are essentially uncorrelated with one another, as expected for PCA components. The time features are correlated because they derive from the same variable, so we removed the redundant Time_day_hour. Because no feature is strongly linearly correlated with Class, none were removed on that basis, and all remaining features were retained for modeling. 
 
 ## Model evaluation
 
@@ -38,7 +38,9 @@ To find the best model, we created and compared four models:
 - RandomForest: the average of many decision trees, each trained on random subsets of rows and features.
 - KNeighbors: classifies a transaction by majority vote of the k most similar training transactions.
 
-Because the data is heavily imbalanced, the logistic regression and decision tree used class_weight="balanced" and the random forest used class_weight="balanced_subsample". These settings tell the classifier to give more weight to the rare class (fraud) and less to the common class during training. KNN has no equivalent option, so it was run without one.
+Because the data is heavily imbalanced, logistic regression and the decision tree used class_weight="balanced", and the random forest used class_weight="balanced_subsample", which recalculates the weights within each tree's bootstrap sample. Both settings increase the weight of the rare class (fraud) and decrease the weight of the common class during training, so that errors on fraud cases are penalized more heavily. KNN has no equivalent option, so it was run without one.
+
+We used StratifiedKFold, a variant of K-fold cross-validation that preserves the original class distribution in every fold. This prevents any validation fold from containing too few fraud cases, or none at all, which would make its score unreliable. We used 5 folds on the training data only, with the same folds for every model, and scored each model on average precision.
 
 ![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Features_corr.png)
 
