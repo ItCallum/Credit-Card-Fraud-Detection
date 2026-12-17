@@ -93,7 +93,7 @@ To assess feature importance, we examined impurity importance, which is the tota
 
 Impurity importance is concentrated in a few features: V10 and V14 score 0.14 each (the average across 30 features is 0.033), and V10, V14, V12, V17, and V4 account for 58% of the total. Permutation importance on the test set tells a different story. V4 is the most important feature (shuffling it reduces AP by 0.06 from 0.886), followed by V3, V12, and V11 (about 0.03 each), while V10 and V14 score only 0.026 and 0.015, suggesting impurity importance overstates them. Only V4 and V12 rank highly under both methods, and with about 100 frauds in the test set, the permutation values are noisy.
 
-![The features seperated by class](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Fraud_sep.png)
+![The features seperated by class](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Legit_fraud.png)
 
 Among the six most important features, legitimate transactions are centered around zero, as expected for PCA components, while fraudulent transactions take more extreme values with heavier tails and little overlap. Most missed frauds sit within the range of caught frauds but toward its edges, and the 11 with a predicted probability near zero lie entirely within the legitimate distribution, so the model has no signal to separate them from ordinary transactions.   
 
