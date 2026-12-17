@@ -52,6 +52,29 @@ The forest's advantage over the decision tree (0.322) and logistic regression (0
 
 ## Exploration of the random forest
 
+When looking at balnicng methods we deicded to double check if there was a better option for random forest. To do this we tested four approaches, each applied only within the training portion of every cross-validation fold so that no resampled data reached a validation fold.
+
+These where 
+
+- No handling (baseline). The model is trained on the data as it is. This shows how much the imbalance affects performance and gives a reference point for the other methods.
+
+- Class weighting. Each training example is weighted inversely to the frequency of its class, so errors on fraud cases are penalized more heavily during training. It requires no change to the data and adds no training time. We tested class_weight="balanced" and "balanced_subsample", where the latter recalculates weights within each tree's bootstrap sample in the random forest.
+
+- Random undersampling. Legitimate transactions are randomly discarded until the classes are closer to balanced. This speeds up training, but it throws away most of the legitimate data and can lose useful information about normal behavior.
+
+To reduce the effect of external processes on the device, which could unfairly influence a model's measured run time, each model was run three times with 5-fold cross-validation (15 fits per model). The runs were carried out in a random order, so that no model was consistently advantaged or disadvantaged by when it was run. The device was not used for other tasks while the experiments were running. These repeated measurements give a more reliable estimate of each model's run time.
+
+![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Balance_methods.png)
+
+Average precision (AP) was similar for no handling (0.830, SD 0.028), balanced (0.840, SD 0.023), balanced_subsample (0.838, SD 0.021) and SMOTE (0.847, SD 0.026), with differences within fold-to-fold variation. Random undersampling performed clearly worse (0.740, SD 0.034), likely because discarding most legitimate transactions removed useful information about normal behaviour.
+
+As the leading methods performed similarly, we also considered fit time. Random undersampling was fastest but was ruled out because of its lower AP. Of the remaining methods, balanced was the quickest, at 15.4 seconds per fold, compared with 21 for balanced_subsample, 36 for SMOTE and 37.6 for no handling.
+
+This matters for scalability because our dataset covers only two days of transactions. Rebuilding the model on a year of data would substantially increase fit time. We therefore selected class weighting with the balanced setting, which offered comparable AP at a lower computational cost.
+
+
+
+
 We tuned the random forest using RandomizedSearchCV with 25 candidate configurations across six hyperparameters and stratified 5-fold cross-validation on the training data, giving 125 fits. The best configuration was: 
 
 RandomForestClassifier(
