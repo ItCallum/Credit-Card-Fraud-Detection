@@ -44,7 +44,7 @@ Because the data is heavily imbalanced, logistic regression and the decision tre
 
 We used StratifiedKFold, a variant of K-fold cross-validation that preserves the original class distribution in every fold. This prevents any validation fold from containing too few fraud cases, or none at all, which would make its score unreliable. We used 5 folds on the training data only, with the same folds for every model, and scored each model on average precision.
 
-![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/model_comp.png)
+![Model comparisons](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/model_comp.png)
 
 The random forest performed best, with a mean average precision (AP) of 0.838 (SD 0.019) and the smallest variation between folds. It was followed by K-nearest neighbours (KNN) at 0.808 (SD 0.036), logistic regression at 0.750 (SD 0.027), and the decision tree at 0.516 (SD 0.031).
 
@@ -64,7 +64,7 @@ These where
 
 To reduce the effect of external processes on the device, which could unfairly influence a model's measured run time, each model was run three times with 5-fold cross-validation (15 fits per model). The runs were carried out in a random order, so that no model was consistently advantaged or disadvantaged by when it was run. The device was not used for other tasks while the experiments were running. These repeated measurements give a more reliable estimate of each model's run time.
 
-![Correlation of the features](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Balance_methods.png)
+![Balancing methods](https://github.com/ItCallum/Credit-Card-Fraud-Detection/blob/main/Fig/Balance_methods.png)
 
 Average precision (AP) was similar for no handling (0.830, SD 0.028), balanced (0.840, SD 0.023), balanced_subsample (0.838, SD 0.021) and SMOTE (0.847, SD 0.026), with differences within fold-to-fold variation. Random undersampling performed clearly worse (0.740, SD 0.034), likely because discarding most legitimate transactions removed useful information about normal behaviour.
 
